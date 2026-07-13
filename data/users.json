@@ -6,5 +6,13 @@
     "email": "demo@zig.sn",
     "password": "d3ad9315b7be5dd53b31a273b3b3aba5defe700808305aa16a3062b76658a791",
     "createdAt": "2026-07-13T16:58:16.822Z"
+  },
+  {
+    "id": 1783965148124,
+    "nom": "Test User",
+    "telephone": "771234567",
+    "email": "test@test.com",
+    "password": "ecd71870d1963316a97e3ac3408c9835ad8cf0f3c1bc703527c30265534f75ae",
+    "createdAt": "2026-07-13T17:52:25.771Z"
   }
 ]

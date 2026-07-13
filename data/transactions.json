@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": 1783965160572,
+    "userId": 1783965148124,
+    "matchId": 101,
+    "zone": "Signe",
+    "quantite": 2,
+    "montant": 2000,
+    "methode": "Orange Money",
+    "statut": "paye",
+    "reference": "PAY-73B3E4EE",
+    "createdAt": "2026-07-13T17:52:36.855Z",
+    "ticketIds": [
+      1783965164345,
+      1783965160510
+    ]
+  }
+]

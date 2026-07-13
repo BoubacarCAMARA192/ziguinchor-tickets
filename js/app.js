@@ -205,6 +205,17 @@ window.payer = async () => {
   }
 };
 
+const ticketMap = {};
+function registerTicket(t) { ticketMap[t.code] = t; }
+
+function ticketData(t) {
+  const m = t.match || selectedMatch;
+  const titre = m ? ((m.equipeA && m.equipeB) ? `${m.equipeA} vs ${m.equipeB}` : (m.categorie || m.competition)) : '';
+  const stadeNom = (m && m.stadeNom) || (t.stade && t.stade.nom) || '';
+  const dateStr = m ? fmtDate(m.date, m.heure) : '';
+  return { titre, stadeNom, dateStr, zone: t.zone, prix: t.prix, code: t.code, statut: t.statut };
+}
+
 function ticketHTML(t) {
   const m = selectedMatch || t.match;
   const titre = m ? ((m.equipeA && m.equipeB) ? `${m.equipeA} vs ${m.equipeB}` : (m.categorie || m.competition)) : '';
@@ -215,6 +226,7 @@ function ticketHTML(t) {
     <div class="qr" id="qr-${t.code}"></div>
     <div class="code">${t.code}</div>
     <div style="font-size:11px; color:var(--muted); margin-top:6px;">${t.statut === 'scanne' ? 'DEJA UTILISE' : 'A presenter a l entree'}</div>
+    <button class="btn ghost block" style="margin-top:12px;" onclick="downloadTicketPDF('${t.code}')">&#11015; Telecharger le PDF</button>
   </div>`;
 }
 function renderQRs(tickets) {
@@ -225,6 +237,7 @@ function renderQRs(tickets) {
 }
 function showTickets(tickets, montant) {
   closeModal('resModal');
+  tickets.forEach(registerTicket);
   $('ticketsBody').innerHTML =
     '<div class="alert ok">Paiement de ' + money(montant) + ' reussi ! Ticket(s) envoye(s) par SMS/email.</div>' +
     tickets.map(ticketHTML).join('');
@@ -242,6 +255,7 @@ $('navMyTickets').onclick = async e => {
   } else {
     $('ticketsBody').innerHTML = tickets.map(t => {
       selectedMatch = null;
+      registerTicket(t);
       return ticketHTMLFromMy(t);
     }).join('');
     setTimeout(() => renderQRs(tickets), 50);
@@ -259,8 +273,63 @@ function ticketHTMLFromMy(t) {
     <div class="qr" id="qr-${t.code}"></div>
     <div class="code">${t.code}</div>
     <div style="font-size:11px; color:${t.statut === 'scanne' ? 'var(--danger)' : 'var(--muted)'}; margin-top:6px;">${t.statut === 'scanne' ? 'DEJA UTILISE' : 'A presenter a l entree'}</div>
+    <button class="btn ghost block" style="margin-top:12px;" onclick="downloadTicketPDF('${t.code}')">&#11015; Telecharger le PDF</button>
   </div>`;
 }
+
+async function getQRDataURL(code) {
+  const box = document.getElementById('qr-' + code);
+  const canvas = box && box.querySelector('canvas');
+  if (canvas) return canvas.toDataURL('image/png');
+  return new Promise((resolve) => {
+    const tmp = document.createElement('div');
+    tmp.style.position = 'absolute'; tmp.style.left = '-9999px';
+    document.body.appendChild(tmp);
+    new QRCode(tmp, { text: code, width: 300, height: 300 });
+    setTimeout(() => {
+      const c = tmp.querySelector('canvas');
+      resolve(c ? c.toDataURL('image/png') : null);
+      tmp.remove();
+    }, 200);
+  });
+}
+
+window.downloadTicketPDF = async (code) => {
+  const t = ticketMap[code];
+  if (!t || !window.jspdf) { alert('Generation du PDF impossible.'); return; }
+  const { jsPDF } = window.jspdf;
+  const d = ticketData(t);
+  const doc = new jsPDF({ unit: 'pt', format: [360, 540] });
+  const W = doc.internal.pageSize.getWidth();
+
+  doc.setFillColor(10, 125, 52);
+  doc.rect(0, 0, W, 64, 'F');
+  doc.setTextColor(255); doc.setFont(undefined, 'bold'); doc.setFontSize(16);
+  doc.text('Tickets Sport Ziguinchor', 20, 40);
+
+  doc.setTextColor(30, 42, 34); doc.setFont(undefined, 'bold'); doc.setFontSize(14);
+  doc.text(doc.splitTextToSize(d.titre, W - 40), 20, 100);
+  doc.setFont(undefined, 'normal'); doc.setFontSize(11); doc.setTextColor(110, 124, 114);
+  doc.text(doc.splitTextToSize(d.stadeNom + '   -   ' + d.dateStr, W - 40), 20, 124);
+
+  doc.setTextColor(30, 42, 34); doc.setFontSize(12);
+  doc.text('Zone : ' + d.zone, 20, 162);
+  doc.text('Prix : ' + money(d.prix), 20, 184);
+  doc.text('Statut : ' + (d.statut === 'scanne' ? 'DEJA UTILISE' : 'VALIDE'), 20, 206);
+
+  doc.setDrawColor(226, 232, 228); doc.line(20, 226, W - 20, 226);
+  doc.setFontSize(10); doc.setTextColor(110, 124, 114);
+  doc.text('Code : ' + d.code, 20, 248);
+
+  const img = await getQRDataURL(d.code);
+  if (img) doc.addImage(img, 'PNG', W / 2 - 70, 270, 140, 140);
+
+  doc.setFontSize(9); doc.setTextColor(110, 124, 114);
+  doc.text('Presenter ce ticket a l entree du stade.', 20, 440);
+  doc.text('Conserver precieusement. Non remboursable.', 20, 456);
+
+  doc.save('ticket-' + d.code + '.pdf');
+};
 
 // ---------- Init ----------
 (async function init() {

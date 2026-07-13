@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "id": 1783965164345,
+    "code": "ZIG-1D4DC2CDBB19",
+    "matchId": 101,
+    "userId": 1783965148124,
+    "transactionId": 1783965160572,
+    "zone": "Signe",
+    "prix": 1000,
+    "statut": "scanne",
+    "scannedAt": "2026-07-13T17:52:55.132Z",
+    "createdAt": "2026-07-13T17:52:36.856Z"
+  },
+  {
+    "id": 1783965160510,
+    "code": "ZIG-9D5684DBE54E",
+    "matchId": 101,
+    "userId": 1783965148124,
+    "transactionId": 1783965160572,
+    "zone": "Signe",
+    "prix": 1000,
+    "statut": "valide",
+    "scannedAt": null,
+    "createdAt": "2026-07-13T17:52:36.858Z"
+  }
+]
