@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle d'acces - Tickets Ziguinchor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div><h1>Controle d'acces au stade</h1><p>Scan des tickets QR</p></div>
+    </div>
+    <nav><a href="index.html">Site public</a></nav>
+  </header>
+
+  <div class="container" style="max-width:600px;">
+    <div class="card" style="padding:20px; margin-bottom:20px;">
+      <div class="form-row">
+        <label>Match a controler</label>
+        <select id="matchSel"></select>
+      </div>
+      <div class="stat-grid" id="scanStats" style="margin-bottom:0;"></div>
+    </div>
+
+    <div class="card" style="padding:20px; margin-bottom:20px;">
+      <div class="toolbar">
+        <h3>Scanner un ticket</h3>
+        <button class="btn ghost" id="toggleCam">Activer la camera</button>
+      </div>
+      <div id="reader" style="width:100%; display:none; border-radius:10px; overflow:hidden;"></div>
+      <p style="font-size:13px; color:var(--muted); margin:12px 0 6px;">Ou saisir le code manuellement :</p>
+      <div style="display:flex; gap:8px;">
+        <input id="manualCode" placeholder="ZIG-XXXXXX" style="text-transform:uppercase;">
+        <button class="btn" id="manualBtn">Valider</button>
+      </div>
+    </div>
+
+    <div id="result"></div>
+  </div>
+
+  <script src="js/scan.js"></script>
+</body>
+</html>

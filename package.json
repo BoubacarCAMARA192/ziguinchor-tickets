@@ -1,0 +1,15 @@
+{
+  "name": "ziguinchor-tickets",
+  "version": "1.0.0",
+  "description": "Plateforme de reservation et de vente en ligne de tickets pour les matchs de football, basketball et volleyball a Ziguinchor",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node seed.js"
+  },
+  "author": "Boubacar CAMARA",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

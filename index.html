@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tickets Sport Ziguinchor</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div>
+        <h1>Tickets Sport Ziguinchor</h1>
+        <p>Football &bull; Basketball &bull; Volleyball</p>
+      </div>
+    </div>
+    <nav>
+      <a href="#" id="navMyTickets">Mes tickets</a>
+      <a href="scan.html">Controle</a>
+      <a href="admin.html">Admin</a>
+      <button id="authBtn">Se connecter</button>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="filters">
+      <div class="field">
+        <label>Discipline</label>
+        <select id="fDiscipline">
+          <option value="">Toutes</option>
+          <option>Football</option>
+          <option>Basketball</option>
+          <option>Volleyball</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Competition</label>
+        <select id="fCompetition"><option value="">Toutes</option></select>
+      </div>
+      <div class="field">
+        <label>Stade</label>
+        <select id="fStade"><option value="">Tous</option></select>
+      </div>
+      <div class="field">
+        <label>Date</label>
+        <input type="date" id="fDate">
+      </div>
+      <div class="field" style="flex:0; justify-content:flex-end;">
+        <label>&nbsp;</label>
+        <button class="btn ghost" id="resetFilters">Reinitialiser</button>
+      </div>
+    </div>
+
+    <div id="matchList" class="grid"></div>
+  </div>
+
+  <!-- Modal Auth -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="authTitle">Connexion</h3>
+        <button class="close" data-close="authModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="authAlert"></div>
+        <div id="regFields" style="display:none;">
+          <div class="form-row"><label>Nom complet</label><input id="aNom" placeholder="Votre nom"></div>
+          <div class="form-row"><label>Telephone</label><input id="aTel" placeholder="77 000 00 00"></div>
+        </div>
+        <div class="form-row"><label>Email</label><input id="aEmail" type="email" placeholder="email@exemple.com"></div>
+        <div class="form-row"><label>Mot de passe</label><input id="aPass" type="password" placeholder="Mot de passe"></div>
+        <button class="btn block" id="authSubmit">Se connecter</button>
+        <p style="text-align:center; margin-top:12px; font-size:13px;">
+          <span id="authSwitchText">Pas de compte ?</span>
+          <a href="#" id="authSwitch">Creer un compte</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Reservation -->
+  <div class="modal-overlay" id="resModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Reserver un ticket</h3>
+        <button class="close" data-close="resModal">&times;</button>
+      </div>
+      <div class="modal-body" id="resBody"></div>
+    </div>
+  </div>
+
+  <!-- Modal Mes tickets -->
+  <div class="modal-overlay" id="ticketsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Mes tickets</h3>
+        <button class="close" data-close="ticketsModal">&times;</button>
+      </div>
+      <div class="modal-body" id="ticketsBody"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

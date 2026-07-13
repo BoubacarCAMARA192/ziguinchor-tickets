@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Back-office - Tickets Ziguinchor</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <div class="logo">Z</div>
+      <div><h1>Back-office Administrateur</h1><p>Gestion de la billetterie</p></div>
+    </div>
+    <nav>
+      <a href="index.html">Site public</a>
+      <button id="logoutBtn" style="display:none;">Deconnexion</button>
+    </nav>
+  </header>
+
+  <!-- Login -->
+  <div class="container" id="loginView">
+    <div class="card" style="max-width:400px; margin:40px auto; padding:24px;">
+      <h3 style="margin-bottom:16px;">Connexion administrateur</h3>
+      <div id="loginAlert"></div>
+      <div class="form-row"><label>Mot de passe</label><input type="password" id="adminPass" placeholder="Mot de passe admin"></div>
+      <button class="btn block" id="loginBtn">Se connecter</button>
+      <p style="font-size:12px; color:var(--muted); margin-top:10px;">Demo : admin2026</p>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div class="container" id="appView" style="display:none;">
+    <div class="tabs">
+      <div class="tab active" data-tab="dashboard">Tableau de bord</div>
+      <div class="tab" data-tab="matchs">Matchs</div>
+      <div class="tab" data-tab="stades">Stades</div>
+      <div class="tab" data-tab="clubs">Clubs / Organisateurs</div>
+      <div class="tab" data-tab="ventes">Ventes</div>
+      <div class="tab" data-tab="users">Utilisateurs</div>
+    </div>
+
+    <!-- Dashboard -->
+    <div class="section active" id="s-dashboard">
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="toolbar"><h3>Remplissage & recettes par match</h3></div>
+      <div id="matchStats"></div>
+      <div class="toolbar" style="margin-top:24px;"><h3>Recettes par competition</h3></div>
+      <table id="compTable"></table>
+    </div>
+
+    <!-- Matchs -->
+    <div class="section" id="s-matchs">
+      <div class="toolbar"><h3>Programmation des matchs</h3><button class="btn" onclick="openMatchForm()">+ Nouveau match</button></div>
+      <table id="matchTable"></table>
+    </div>
+
+    <!-- Stades -->
+    <div class="section" id="s-stades">
+      <div class="toolbar"><h3>Stades</h3></div>
+      <div class="form-grid2" style="margin-bottom:16px;">
+        <input id="stNom" placeholder="Nom du stade">
+        <div style="display:flex; gap:8px;"><input id="stVille" placeholder="Ville" value="Ziguinchor"><button class="btn" onclick="addStade()">Ajouter</button></div>
+      </div>
+      <table id="stadeTable"></table>
+    </div>
+
+    <!-- Clubs -->
+    <div class="section" id="s-clubs">
+      <div class="toolbar"><h3>Clubs & Organisateurs</h3></div>
+      <div class="form-grid2" style="margin-bottom:16px;">
+        <input id="clNom" placeholder="Nom du club / comite">
+        <div style="display:flex; gap:8px;">
+          <select id="clDisc"><option value="">Discipline</option><option>Football</option><option>Basketball</option><option>Volleyball</option></select>
+          <input id="clComp" placeholder="Competition">
+          <button class="btn" onclick="addClub()">Ajouter</button>
+        </div>
+      </div>
+      <table id="clubTable"></table>
+    </div>
+
+    <!-- Ventes -->
+    <div class="section" id="s-ventes">
+      <div class="toolbar"><h3>Transactions</h3></div>
+      <table id="txTable"></table>
+    </div>
+
+    <!-- Users -->
+    <div class="section" id="s-users">
+      <div class="toolbar"><h3>Spectateurs inscrits</h3></div>
+      <table id="userTable"></table>
+    </div>
+  </div>
+
+  <!-- Modal match -->
+  <div class="modal-overlay" id="matchModal">
+    <div class="modal">
+      <div class="modal-head"><h3 id="matchFormTitle">Nouveau match</h3><button class="close" data-close="matchModal">&times;</button></div>
+      <div class="modal-body">
+        <div id="matchAlert"></div>
+        <input type="hidden" id="mId">
+        <div class="form-grid2">
+          <div class="form-row"><label>Discipline</label><select id="mDisc"><option>Football</option><option>Basketball</option><option>Volleyball</option></select></div>
+          <div class="form-row"><label>Competition</label><input id="mComp" placeholder="Ligue 1, Navetanes..."></div>
+        </div>
+        <div class="form-grid2">
+          <div class="form-row"><label>Equipe A</label><input id="mEqA" placeholder="Equipe domicile"></div>
+          <div class="form-row"><label>Equipe B</label><input id="mEqB" placeholder="Equipe exterieur"></div>
+        </div>
+        <div class="form-row"><label>Categorie (ex: Dames - D1)</label><input id="mCat" placeholder="Optionnel"></div>
+        <div class="form-grid2">
+          <div class="form-row"><label>Stade</label><select id="mStade"></select></div>
+          <div class="form-row"><label>Date</label><input type="date" id="mDate"></div>
+        </div>
+        <div class="form-grid2">
+          <div class="form-row"><label>Heure</label><input type="time" id="mHeure"></div>
+          <div class="form-row"><label>&nbsp;</label></div>
+        </div>
+        <div class="form-grid2">
+          <div class="form-row"><label>Prix Signe (FCFA)</label><input type="number" id="mPxS" value="1000"></div>
+          <div class="form-row"><label>Prix Loge (FCFA)</label><input type="number" id="mPxL" value="1500"></div>
+        </div>
+        <div class="form-grid2">
+          <div class="form-row"><label>Places Signe</label><input type="number" id="mPlS" value="500"></div>
+          <div class="form-row"><label>Places Loge</label><input type="number" id="mPlL" value="100"></div>
+        </div>
+        <button class="btn block" id="matchSave">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
